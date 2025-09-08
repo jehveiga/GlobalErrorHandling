@@ -27,10 +27,13 @@ builder.Services.Configure<RouteOptions>(options =>
 #region CustomExceptionHandlerRegistration
 
 // Registers a global exception handler
-builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
+//builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 
 // Using a custom exception handler - (My Preference)
-builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+//builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+// Using a custom exception handler with a dictionary of exception types and handlers
+builder.Services.AddExceptionHandler<CustomExceptionHandler>();
 
 #endregion CustomExceptionHandlerRegistration
 
@@ -69,4 +72,4 @@ app.UseExceptionHandler();
 // Returns the Problem Details response for (empty) non-successful responses (Joker)
 app.UseStatusCodePages();
 
-app.Run();
+await app.RunAsync();
